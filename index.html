@@ -3503,6 +3503,117 @@
                         Out-of-state or long-haul jobs are considered case-by-case when scope and pay make the trip worth it—not a standing travel market.
                     </p>
                 </div>
+                <style>
+                  .fc-box { margin: 1.75rem 0 1.25rem; padding: 1.25rem 1.35rem; background: var(--bg-card, #161a23); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: var(--radius, 14px); box-shadow: var(--shadow, 0 20px 50px rgba(0,0,0,.45)); color: var(--text, #f3f5f7); font-family: var(--font, 'DM Sans', system-ui, sans-serif); text-align: left; }
+                  .fc-box * { box-sizing: border-box; }
+                  .fc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .85rem; }
+                  .fc-kicker { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim, #6b7382); margin: 0 0 .15rem; }
+                  .fc-title { font-family: var(--display, 'Instrument Serif', Georgia, serif); font-size: 1.65rem; font-weight: 400; line-height: 1.2; margin: 0; color: var(--text, #f3f5f7); }
+                  .fc-status { display: inline-flex; align-items: center; gap: .4rem; padding: .28rem .7rem; border-radius: 999px; font-size: .85rem; font-weight: 600; border: 1px solid transparent; }
+                  .fc-status[data-fly="good"] { background: rgba(46, 184, 92, .16); color: #8ee0a8; border-color: rgba(46, 184, 92, .35); }
+                  .fc-status[data-fly="marginal"] { background: var(--solar-soft, rgba(240,160,32,.14)); color: #f0c060; border-color: rgba(240,160,32,.35); }
+                  .fc-status[data-fly="no-fly"] { background: rgba(255,107,44,.16); color: #ff9a6a; border-color: rgba(255,107,44,.35); }
+                  .fc-status[data-fly="unknown"] { background: rgba(255,255,255,.06); color: var(--text-muted, #9aa3b2); border-color: var(--border-strong, rgba(255,255,255,.14)); }
+                  .fc-reason { color: var(--text-muted, #9aa3b2); font-size: .95rem; margin: 0 0 1rem; }
+                  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .75rem .9rem; margin: 0; padding: 0; list-style: none; }
+                  .fc-grid li { background: var(--bg-elevated, #12151c); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: var(--radius-sm, 10px); padding: .7rem .8rem; }
+                  .fc-grid .k { display: block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim, #6b7382); margin-bottom: .15rem; }
+                  .fc-grid .v { display: block; font-size: 1.15rem; font-weight: 600; color: var(--text, #f3f5f7); }
+                  .fc-meta { margin: .9rem 0 0; font-size: .8rem; color: var(--text-dim, #6b7382); }
+                  .fc-note { margin: .35rem 0 0; font-size: .75rem; color: var(--text-dim, #6b7382); line-height: 1.45; }
+                </style>
+                <aside class="fc-box" id="flying-conditions" data-api="https://weather.asap-nj.com/" aria-labelledby="fc-title">
+                  <div class="fc-head">
+                    <div>
+                      <p class="fc-kicker">Local weather</p>
+                      <h3 class="fc-title" id="fc-title">Toms River flying conditions</h3>
+                    </div>
+                    <span class="fc-status" data-fly="unknown" id="fc-status">Loading</span>
+                  </div>
+                  <p class="fc-reason" id="fc-reason">Reading the local station…</p>
+                  <ul class="fc-grid" id="fc-grid"></ul>
+                  <p class="fc-meta" id="fc-meta"></p>
+                  <p class="fc-note">Live readings from our Toms River area weather station. Guidance for Part 107 flight planning, not a guarantee. The remote pilot in command decides whether it is safe to fly.</p>
+                </aside>
+                <script>
+                (function () {
+                  var box = document.getElementById("flying-conditions");
+                  if (!box) return;
+                  var api = box.getAttribute("data-api") || "https://weather.asap-nj.com/";
+                  var statusEl = document.getElementById("fc-status");
+                  var reasonEl = document.getElementById("fc-reason");
+                  var gridEl = document.getElementById("fc-grid");
+                  var metaEl = document.getElementById("fc-meta");
+
+                  function fmt(n, digits, suffix) {
+                    if (n == null || n === "") return "—";
+                    var d = digits == null ? (Math.abs(n) >= 10 ? 0 : 1) : digits;
+                    return Number(n).toFixed(d) + (suffix || "");
+                  }
+                  function when(iso) {
+                    if (!iso) return "time unknown";
+                    try {
+                      return new Date(iso).toLocaleString("en-US", {
+                        timeZone: "America/New_York",
+                        month: "short",
+                        day: "numeric",
+                        hour: "numeric",
+                        minute: "2-digit"
+                      }) + " ET";
+                    } catch (e) {
+                      return iso;
+                    }
+                  }
+                  function item(label, value) {
+                    return "<li><span class=\"k\">" + label + "</span><span class=\"v\">" + value + "</span></li>";
+                  }
+                  function fail(msg) {
+                    statusEl.setAttribute("data-fly", "unknown");
+                    statusEl.textContent = "Unavailable";
+                    reasonEl.textContent = msg;
+                    gridEl.innerHTML = "";
+                    metaEl.textContent = "";
+                  }
+                  function paint(d) {
+                    var fly = d.fly || "unknown";
+                    statusEl.setAttribute("data-fly", fly);
+                    statusEl.textContent = d.fly_label || "Conditions unknown";
+                    reasonEl.textContent = d.fly_reason || "";
+                    var wind = fmt(d.wind_mph, null, " mph");
+                    if (d.wind_dir) wind += " " + d.wind_dir;
+                    gridEl.innerHTML = [
+                      item("Wind", wind),
+                      item("Gusts", fmt(d.gust_mph, null, " mph")),
+                      item("Temp", fmt(d.temp_f, 0, "°F")),
+                      item("Humidity", fmt(d.humidity_pct, 0, "%")),
+                      item("Rain", fmt(d.rain_rate_in_hr, 2, " in/hr")),
+                      item("Pressure", fmt(d.pressure_inhg, 2, " inHg"))
+                    ].join("");
+                    var bits = [];
+                    if (d.last_updated) bits.push("Updated " + when(d.last_updated));
+                    if (d.stale) bits.push("data may be stale");
+                    if (d.location) bits.push(d.location);
+                    metaEl.textContent = bits.join(" · ");
+                  }
+                  function load() {
+                    fetch(api, { headers: { Accept: "application/json" } })
+                      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+                      .then(function (res) {
+                        if (!res.d || !res.d.ok) {
+                          fail((res.d && (res.d.fly_reason || res.d.error)) || "The local station feed is not available right now.");
+                          return;
+                        }
+                        paint(res.d);
+                      })
+                      .catch(function () {
+                        fail("The local station feed is not available right now.");
+                      });
+                  }
+                  load();
+                  setInterval(load, 5 * 60 * 1000);
+                })();
+                </script>
+
                 <div class="chip-row" aria-label="Common project types">
                     <span class="chip">Solar farms &amp; rooftop PV</span>
                     <span class="chip">Insurance / claims sites</span>
