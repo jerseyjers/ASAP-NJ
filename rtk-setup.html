@@ -141,8 +141,7 @@
                     <th>Public host<br><span style="font-weight:400;text-transform:none;letter-spacing:0">(internet / cellular)</span></th>
                     <td>
                         <div class="copy-row"><span class="mono" id="v-public-dns">rtk.asap-nj.com</span> <button type="button" class="copy-btn" data-copy="rtk.asap-nj.com">Copy</button></div>
-                        <div class="copy-row"><span class="mono" id="v-public-ip">67.205.128.14</span> <button type="button" class="copy-btn" data-copy="67.205.128.14">Copy IP</button></div>
-                        <p style="color:var(--dim);font-size:0.82rem;margin-top:0.4rem">Use this for all field work. Works from cellular, hotspot, or any internet. If the name is not resolving yet, use the IP.</p>
+                        <p style="color:var(--dim);font-size:0.82rem;margin-top:0.4rem">Use this for all field work. Works from cellular, hotspot, or any internet.</p>
                     </td>
                 </tr>
                 <tr><th>Mount</th><td class="mono" id="v-mount">ASAP-NJ</td></tr>
@@ -189,7 +188,7 @@
                 </p>
                 <ol>
                     <li>Add a new <strong style="color:var(--text)">NTRIP caster / network profile</strong> (wording varies by brand).</li>
-                    <li>Address / host: <span class="mono">rtk.asap-nj.com</span> — if the name fails, use <span class="mono">67.205.128.14</span>.</li>
+                    <li>Address / host: <span class="mono">rtk.asap-nj.com</span>.</li>
                     <li>Port: <span class="mono">2101</span></li>
                     <li>Mount point / mount: <span class="mono">ASAP-NJ</span></li>
                     <li>Username &amp; password: <strong style="color:var(--text)">from your ASAP NJ signup</strong></li>
@@ -216,7 +215,6 @@
                     <li>Enter:
                         <table style="margin-top:0.5rem">
                             <tr><th>Host</th><td class="mono">rtk.asap-nj.com</td></tr>
-                            <tr><th>If DNS fails</th><td class="mono">67.205.128.14</td></tr>
                             <tr><th>Port</th><td class="mono">2101</td></tr>
                             <tr><th>User / password</th><td class="mono">from your ASAP NJ signup</td></tr>
                             <tr><th>Mount point</th><td class="mono">ASAP-NJ</td></tr>
@@ -245,7 +243,7 @@
             <h2>Still stuck?</h2>
             <ul>
                 <li><strong style="color:var(--text)">401 / unauthorized:</strong> wrong unique login, or seat still activating (wait ~1 min after signup) — re-check username/password or contact us.</li>
-                <li><strong style="color:var(--text)">Timeout / can’t connect:</strong> try public IP <span class="mono">67.205.128.14</span> instead of the name; confirm the rover/controller has working internet.</li>
+                <li><strong style="color:var(--text)">Timeout / can’t connect:</strong> confirm the rover/controller has working internet and the host is exactly <span class="mono">rtk.asap-nj.com</span>, then contact us if it still fails.</li>
                 <li><strong style="color:var(--text)">Connects, no FIX:</strong> sky view, distance from base, or base momentarily offline — wait / recheck with us.</li>
                 <li><strong style="color:var(--text)">Email us:</strong> reply to your registration confirmation or use the site contact form and mention RTK.</li>
             </ul>
