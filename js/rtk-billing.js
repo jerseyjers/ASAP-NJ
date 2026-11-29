@@ -42,5 +42,5 @@ window.ASAP_RTK_BILLING = {
   },
 
   contactEmail: 'gary.colyer@asap-nj.com',
-  setupUrl: 'rtk-setup.html',
+  setupUrl: '/rtk-setup.html',
 };

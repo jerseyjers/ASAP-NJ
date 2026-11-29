@@ -232,7 +232,7 @@
       '" class="rtk-copy-btn" style="margin-left:.35rem">Copy</button></div>' +
       '</div>' +
       '<p style="margin:.85rem 0 0;font-size:.82rem;color:var(--text-dim,#7a8699)">Do not share this login. Screenshot or copy before you leave this page.</p>' +
-      '<p style="margin:.5rem 0 0"><a href="rtk-setup.html?ok=1" style="color:#4ade80;font-weight:600">Open connection steps →</a></p>';
+      '<p style="margin:.5rem 0 0"><a href="/rtk-setup.html?ok=1" style="color:#4ade80;font-weight:600">Open connection steps →</a></p>';
 
     form.style.display = 'none';
     form.parentNode.insertBefore(box, form.nextSibling);

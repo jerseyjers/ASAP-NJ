@@ -15,5 +15,5 @@ window.ASAP_COMPANY_BILLING = {
     'Quoted on-site RTK and base data / RINEX packs',
   ],
   clientPortal: '/client/',
-  rtkPlans: '/rtk#rtk-plans',
+  rtkPlans: '/rtk/#rtk-plans',
 };
