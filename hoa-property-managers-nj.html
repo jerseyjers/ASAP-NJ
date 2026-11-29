@@ -6,93 +6,19 @@
   <title>HOA &amp; Property Manager Drone Inspections NJ | ASAP NJ</title>
   <meta name="description" content="Drone inspections for New Jersey HOAs and property managers—roofs, thermal, multi-building communities. Clear packages for boards and contractors. FAA Part 107.">
   <link rel="canonical" href="https://asap-nj.com/hoa-property-managers-nj.html">
-  <link rel="icon" type="image/png" sizes="32x32" href="graphics/icons/favicon-32x32.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0c10; --card: #161a23; --border: rgba(255,255,255,.1);
-      --text: #f3f5f7; --muted: #9aa3b2; --dim: #6b7382;
-      --accent: #3ec4e8; --radius: 14px;
-      --font: 'DM Sans', system-ui, sans-serif;
-      --display: 'Instrument Serif', Georgia, serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.55; }
-    a { color: var(--accent); }
-    .wrap { width: min(100% - 2rem, 880px); margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 0;
-      position: sticky; top: 0; background: rgba(10,12,16,.92); backdrop-filter: blur(12px); z-index: 10;
-    }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .brand { color: var(--text); text-decoration: none; font-family: var(--display); font-size: 1.35rem; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: .75rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: .9rem;
-      text-decoration: none; border: 1px solid transparent; cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #041018; }
-    .btn-ghost { border-color: var(--border); color: var(--text); }
-    .hero {
-      padding: 3rem 0 2.25rem;
-      background: radial-gradient(ellipse 60% 50% at 80% 0%, rgba(62,196,232,.12), transparent 55%);
-    }
-    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .75rem; }
-    h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; margin-bottom: .85rem; }
-    .lead { color: var(--muted); font-size: 1.08rem; max-width: 38em; margin-bottom: 1.35rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0 2rem; }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
-    }
-    .card h2 { font-size: 1.05rem; margin-bottom: .55rem; font-family: var(--font); font-weight: 700; }
-    .card p, .card li { color: var(--muted); font-size: .94rem; }
-    .card ul { margin: .55rem 0 0 1.1rem; }
-    .card li { margin: .28rem 0; }
-    .photo {
-      border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border);
-      margin: 1.25rem 0; max-height: 320px;
-    }
-    .photo img { width: 100%; height: 320px; object-fit: cover; display: block; }
-    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: .65rem; margin: 1.25rem 0 1.75rem; }
-    @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
-    .step { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .9rem; }
-    .step strong { display: block; color: var(--accent); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .35rem; }
-    .step p { color: var(--muted); font-size: .88rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; }
-    .chips span {
-      font-size: .8rem; font-weight: 600; padding: .35rem .75rem; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--muted);
-    }
-    .price-line {
-      color: var(--dim); font-size: .9rem; margin: 0 0 1.75rem;
-    }
-    .price-line strong { color: var(--muted); font-weight: 600; }
-    footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2rem; color: var(--dim); font-size: .82rem; }
-    form label { display: grid; gap: .3rem; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: .75rem; }
-    input, textarea, select {
-      width: 100%; padding: .75rem .85rem; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(0,0,0,.28); color: var(--text); font: inherit;
-    }
-    form .btn-primary { width: 100%; border: none; margin-top: .25rem; }
-  </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="/graphics/icons/favicon-32x32.png">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/inter.woff2" crossorigin><style>@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format("woff2");font-weight:500 900;font-display:swap}@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:400 800;font-display:swap}@font-face{font-family:"Barlow Condensed";src:url(/fonts/barlowc-800.woff2) format("woff2");font-weight:800;font-display:swap}@font-face{font-family:"Archivo FB";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arial");font-weight:500 900;size-adjust:108%;ascent-override:82%;descent-override:20%;line-gap-override:0%}@font-face{font-family:"Inter FB";src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:106%;ascent-override:91%;descent-override:23%;line-gap-override:0%}:root{--navy:#050f1f;--navy2:#0a1c34;--navy3:#11284a;--aqua:#2ad1f5;--aqua2:#0b97d4;--aqua-ink:#066a98;--amber:#ffb703;--amber2:#fb8500;--ink:#0c1a2b;--ink2:#41526a;--paper:#fff;--paper2:#f2f6fa;--line:#dfe7ef;--bg:#050f1f;--bg-card:#0d1f38;--bg-elevated:#0a1a30;--card:#0d1f38;--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.2);--text:#fff;--muted:#c3d0df;--text-muted:#c3d0df;--dim:#a9b8ca;--text-dim:#a9b8ca;--accent:#2ad1f5;--solar:#ffb703;--solar-hot:#ff8a5c;--r:18px;--radius:18px;--radius-sm:12px;--max:1180px;--hdr:72px;--font:Inter,"Inter FB",system-ui,sans-serif;--display:Archivo,"Archivo FB",sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 16px);-webkit-text-size-adjust:100%}body{margin:0;font-family:var(--font);color:var(--text);background:var(--navy);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip}img{max-width:100%;height:auto;display:block}a{color:var(--aqua)}h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.025em;font-weight:800}h1,h2{text-wrap:balance}p{margin:0}.wrap{width:min(var(--max),calc(100% - 2.5rem));margin-inline:auto}.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}.skip{position:absolute;left:1rem;top:-60px;z-index:100;background:var(--amber);color:#1d1200;padding:.7rem 1rem;border-radius:10px;font-weight:700;text-decoration:none}.skip:focus{top:.5rem}.hdr{position:sticky;top:0;z-index:80;background:rgba(5,15,31,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}.hdr-in{display:flex;align-items:center;gap:1rem;min-height:var(--hdr)}.wm{display:flex;align-items:center;gap:.65rem;text-decoration:none;margin-right:auto;color:#fff;min-height:44px;min-width:0}.wm-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--aqua),var(--aqua2));display:grid;place-items:center;color:#032033;box-shadow:0 6px 20px rgba(42,209,245,.3);flex:none}.wm-mark .ic{width:24px;height:24px;stroke-width:2.1}.wm-t{display:flex;flex-direction:column;line-height:1;min-width:0}.wm-t b{font:800 1.5rem "Barlow Condensed","Archivo FB",sans-serif;letter-spacing:.07em}.wm-t span{font:700 .66rem var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-top:.25rem;white-space:nowrap}.nav{display:flex;align-items:center;gap:.15rem}.nav a{text-decoration:none;color:#d3deeb;font-weight:600;font-size:.93rem;padding:.55rem .65rem;min-height:44px;display:flex;align-items:center;border-radius:10px}.nav a:hover,.nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.07)}.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;place-items:center;cursor:pointer;padding:0;flex:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;font:700 1rem var(--font);text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.2;text-align:center}.btn-amber,.btn-primary,.btn-solar{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#1d1200}.btn-amber:hover,.btn-primary:hover,.btn-solar:hover{filter:brightness(1.06)}.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}.btn-ghost:hover{background:rgba(255,255,255,.1)}.btn-sm{min-height:44px;padding:.55rem 1rem;font-size:.92rem}.hdr .btn{flex:none}@media (max-width:1060px){.burger{display:grid}.nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:#071528;border-bottom:1px solid rgba(255,255,255,.1);padding:.5rem 1.25rem 1rem;display:none}.nav.open{display:flex}.nav a{font-size:1.05rem;padding:.8rem .5rem}}@media (max-width:520px){.hdr .btn-cta{display:none}.wm-t b{font-size:1.35rem}.wm-t span{font-size:.6rem;letter-spacing:.16em}}.eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:var(--aqua);font:800 .78rem var(--font);letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem}.lead{color:var(--muted);font-size:1.12rem;max-width:44em}.sec{padding:clamp(3.5rem,8vw,6rem) 0}.sec-h{max-width:46rem;margin-bottom:2.5rem}.sec-h h2{font-size:clamp(1.9rem,4.2vw,2.8rem)}.sec-h p{margin-top:.9rem;color:var(--muted);font-size:1.08rem}.light{background:var(--paper2);color:var(--ink)}.light .eyebrow{color:var(--aqua-ink)}.light .sec-h p,.light .lead{color:var(--ink2)}.light a:not(.btn){color:var(--aqua-ink)}.ftr{background:#030a16;border-top:1px solid rgba(255,255,255,.08);padding:3.5rem 0 2rem;color:var(--muted);font-size:.95rem}.ftr-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}.ftr h3{font:800 .8rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:.8rem}.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}.ftr a{color:#d3deeb;text-decoration:none;display:inline-flex;min-height:32px;align-items:center}.ftr a:hover{color:#fff;text-decoration:underline}.ftr-about p{margin-top:1rem;max-width:22rem}.ftr-web{margin-top:1.2rem;display:flex;gap:.75rem;align-items:center;padding:.9rem 1rem;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03);max-width:22rem}.ftr-web b{color:#fff}.ftr-web a{color:var(--amber);font-weight:700;display:inline}.ftr-base{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;color:var(--dim);font-size:.88rem}@media (max-width:900px){.ftr-grid{grid-template-columns:1fr 1fr}}@media (max-width:560px){.ftr-grid{grid-template-columns:1fr}}.form-card{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(1.25rem,4vw,2rem);box-shadow:0 30px 70px rgba(0,0,0,.35)}.form-card h3{font-size:1.4rem;margin-bottom:.4rem}.form-intro{color:var(--ink2);margin-bottom:1.1rem}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}@media (max-width:620px){.form-row{grid-template-columns:1fr}}.form-group{display:grid;gap:.35rem;margin-bottom:.9rem;min-width:0}.form-card label,.form-group label{font-weight:700;font-size:.9rem;color:var(--ink)}.form-card label span{color:var(--ink2)!important;font-weight:500}.form-card input:not([type=checkbox]),.form-card select,.form-card textarea{width:100%;min-height:48px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid #b9c6d4;background:#fff;color:var(--ink);font:inherit;font-size:1rem}.form-card textarea{min-height:110px;resize:vertical}.form-card input:focus,.form-card select:focus,.form-card textarea:focus{outline:3px solid rgba(11,151,212,.35);border-color:var(--aqua2)}.form-card ::placeholder{color:#5d6d80}.form-card .btn{width:100%;margin-top:.4rem}.form-note{color:var(--ink2);font-size:.88rem;margin-top:.7rem}.rtk-check{display:flex!important;gap:.6rem;align-items:flex-start;font-weight:500!important;font-size:.9rem!important;color:var(--ink2)!important;margin:.4rem 0 .9rem}.rtk-check input{width:20px;height:20px;margin-top:.15rem;flex:none}.rtk-check strong{color:var(--ink)!important}.lead-capture-msg{font-weight:700}.rtk-instant-creds{color:var(--ink)!important;background:#ecfdf3!important}.rtk-instant-creds p:first-child{color:#0f7a3d!important}.rtk-instant-creds p{color:var(--ink2)!important}.rtk-instant-creds a{color:#0f7a3d!important}.rtk-copy-btn{min-height:32px;padding:.2rem .7rem;border-radius:8px;border:1px solid #9fb0c2;background:#fff;color:var(--ink);cursor:pointer}.lead-capture-msg[style*="22c55e"]{color:#0f7a3d!important}.lead-capture-msg[style*="ef4444"]{color:#b42318!important}.lead-capture-msg[style*="eab308"]{color:#8a5a00!important}main{display:block}.hero{padding:4rem 0 2.5rem;background:radial-gradient(ellipse 70% 60% at 85% 0%,rgba(42,209,245,.16),transparent 60%),var(--navy)}.hero h1{font-size:clamp(2.1rem,5.5vw,3.3rem);margin-bottom:1rem;max-width:20ch}.hero .actions{margin-top:1.4rem}main .wrap{width:min(960px,calc(100% - 2.5rem))}h2{font-size:clamp(1.5rem,3.4vw,2rem);margin:2.2rem 0 .8rem}.card h2{margin:0 0 .6rem;font-size:1.3rem}.prose{color:var(--muted);font-size:1.04rem;max-width:44em;margin-bottom:1rem}.lead{margin-bottom:.5rem}.actions{display:flex;flex-wrap:wrap;gap:.7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0 2rem}@media (max-width:720px){.grid{grid-template-columns:1fr}}.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;min-width:0}.card h3{font-size:1.1rem;margin-bottom:.55rem}.card p,.card li{color:var(--muted);font-size:.98rem}.card ul{margin:.65rem 0 0 1.1rem;padding:0}.card li{margin:.3rem 0}.photo{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);margin:2rem 0 1.5rem;position:relative}.photo img{width:100%;height:auto;aspect-ratio:16/7;object-fit:cover}.photo figcaption,.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem .7rem;background:linear-gradient(transparent,rgba(5,15,31,.88));font-size:.88rem;font-weight:600;color:#fff}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.5rem 0}@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:480px){.steps{grid-template-columns:1fr}}.step{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1rem}.step strong{display:block;color:var(--amber);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}.step p{color:var(--muted);font-size:.93rem}.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0}.chips span{font-size:.85rem;font-weight:600;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--border-strong);color:#e2eaf3}.faq details{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin-bottom:.6rem}.faq summary{cursor:pointer;font-weight:700;min-height:28px}.faq details p{color:var(--muted);margin-top:.55rem}.related{display:flex;flex-wrap:wrap;gap:.65rem;margin:1rem 0 3rem}.notice{background:rgba(255,183,3,.1);border:1px solid rgba(255,183,3,.4);border-radius:14px;padding:1rem 1.1rem;color:#ffe2a3;margin:1.5rem 0}.price-line{color:var(--muted)}.loop{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:1rem 0}.node{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:.7rem 1rem;font-weight:600}.arrow{color:var(--aqua)}article.card form,#quote form{margin-top:.5rem}.card form label{display:grid;gap:.35rem;font-size:.9rem;font-weight:700;color:#e2eaf3;margin-bottom:.85rem}.card input,.card textarea,.card select{width:100%;min-height:48px;padding:.7rem .85rem;border-radius:12px;border:1.5px solid rgba(255,255,255,.28);background:#06142a;color:#fff;font:inherit;font-size:1rem}.card ::placeholder{color:#9fb0c4}.card form .btn{width:100%;margin-top:.3rem}.card .lead-capture-msg[style*="22c55e"]{color:#5ee68f!important}.card .lead-capture-msg[style*="ef4444"]{color:#ff9b9b!important}.card .lead-capture-msg[style*="eab308"]{color:#ffd166!important}</style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="index.html">ASAP NJ</a>
-      <div class="actions">
-        <a class="btn btn-ghost" href="index.html">Full site</a>
-        <a class="btn btn-primary" href="#request">Request a quote</a>
-      </div>
-    </div>
-  </header>
+  <a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="wm" href="/"><span class="wm-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg></span><span class="wm-t"><b>ASAP NJ</b><span>Drone Services</span></span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="/#services">Services</a><a href="/thermal-drone-inspection-nj.html">Thermal</a><a href="/solar-thermal-inspection-nj.html">Solar</a><a href="/insurance.html">Insurance</a><a href="/#work">Our work</a><a href="/rtk">RTK</a><a href="/client/">Client portal</a></nav>
+<a class="btn btn-amber btn-sm btn-cta" href="#quote">Get a quote</a>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="wrap">
         <p class="eyebrow">HOAs · Property managers · NJ</p>
@@ -103,7 +29,7 @@
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="#request">Request a quote</a>
-          <a class="btn btn-ghost" href="index.html#packages">Single-home packages</a>
+          <a class="btn btn-ghost" href="/#services">Single-home packages</a>
         </div>
         <div class="chips">
           <span>Roofs &amp; exteriors</span>
@@ -115,9 +41,7 @@
     </section>
 
     <div class="wrap">
-      <div class="photo">
-        <img src="graphics/showcase/gen-insurance-roof.jpg" alt="Aerial documentation of residential roofs for community management" width="1600" height="900" loading="eager">
-      </div>
+      <figure class="photo"><picture><source type="image/avif" srcset="/graphics/aerial/monmouth-fall-aerial-640.avif 640w, /graphics/aerial/monmouth-fall-aerial-960.avif 960w, /graphics/aerial/monmouth-fall-aerial-1440.avif 1440w" sizes="(max-width:1000px) 100vw, 960px"><source type="image/webp" srcset="/graphics/aerial/monmouth-fall-aerial-640.webp 640w, /graphics/aerial/monmouth-fall-aerial-960.webp 960w, /graphics/aerial/monmouth-fall-aerial-1440.webp 1440w" sizes="(max-width:1000px) 100vw, 960px"><img src="/graphics/aerial/monmouth-fall-aerial-1440.webp" alt="Aerial view of a New Jersey neighborhood from an ASAP NJ drone" width="1440" height="810" loading="lazy" decoding="async"></picture><figcaption>Real ASAP NJ flight: Monmouth County neighborhood</figcaption></figure>
 
       <div class="steps">
         <div class="step"><strong>1 · Scope</strong><p>Buildings, what you need documented, access &amp; timing.</p></div>
@@ -195,14 +119,34 @@
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      ASAP NJ Drone Services · Part 107 · <a href="index.html">asap-nj.com</a> ·
-      <a href="insurance.html">Insurance / adjusters</a>
-    </div>
-  </footer>
-<script src="js/address-autocomplete.js?v=1"></script>
-<script src="js/lead-config.js?v=2"></script>
-<script src="js/lead-capture.js?v=3"></script>
-</body>
+  <footer class="ftr"><div class="wrap">
+<div class="ftr-grid">
+<div class="ftr-about"><a class="wm" href="/"><span class="wm-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/></svg></span><span class="wm-t"><b>ASAP NJ</b><span>Drone Services</span></span></a>
+<p>FAA Part 107 thermal and aerial drone work, based in Toms River and serving New Jersey.</p>
+<div class="ftr-web"><span><b>Need a website?</b> Our sister service builds them for local businesses. <a href="https://web.asap-nj.com/">ASAP NJ Web Design →</a></span></div></div>
+<div><h3>Services</h3><ul>
+<li><a href="/thermal-drone-inspection-nj.html">Thermal inspections</a></li>
+<li><a href="/solar-thermal-inspection-nj.html">Solar thermal &amp; PV</a></li>
+<li><a href="/insurance.html">Insurance &amp; roof claims</a></li>
+<li><a href="/hoa-property-managers-nj.html">HOA &amp; property managers</a></li>
+<li><a href="/3d-mapping-construction-nj.html">3D mapping &amp; construction</a></li>
+<li><a href="/thermal-deer-recovery-nj.html">Thermal deer recovery</a></li></ul></div>
+<div><h3>Tools</h3><ul>
+<li><a href="/rtk">RTK corrections</a></li>
+<li><a href="/rtk-setup.html">RTK setup guide</a></li>
+<li><a href="/solar-loss-calculator.html">Solar loss calculator</a></li>
+<li><a href="/airspace.html">Airspace check</a></li>
+<li><a href="/client/">Client portal</a></li></ul></div>
+<div><h3>Contact</h3><ul>
+<li><a href="/#contact">Request a quote</a></li>
+<li><a href="mailto:gary.colyer@asap-nj.com">gary.colyer@asap-nj.com</a></li>
+<li><a href="https://www.instagram.com/asap_nj_drone_services/" rel="noopener" target="_blank">Instagram</a></li>
+<li><a href="https://certificates.airdata.com/BGSepI" rel="noopener" target="_blank">Airdata safety certificate</a></li></ul></div>
+</div>
+<div class="ftr-base"><span>© 2026 ASAP New Jersey Drone Services · Toms River, NJ</span><span>FAA Part 107 certified remote pilot</span></div>
+</div></footer>
+<script defer src="/js/address-autocomplete.js?v=1"></script>
+<script defer src="/js/lead-config.js?v=2"></script>
+<script defer src="/js/lead-capture.js?v=3"></script>
+<script>(function(){var b=document.getElementById("burger"),n=document.getElementById("nav");if(!b||!n)return;b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu")});n.addEventListener("click",function(e){if(e.target.tagName==="A"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script></body>
 </html>
