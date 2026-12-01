@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RTK connection setup | ASAP NJ Drone Services</title>
-    <meta name="description" content="Connect to ASAP-NJ NTRIP: rtk.asap-nj.com port 2101 mount ASAP-NJ. Free starter or Pro seat. Survey, construction, mapping, any NTRIP client. Setup steps included.">
+    <meta name="description" content="Connect to ASAP-NJ NTRIP: rtk.asap-nj.com port 80 mount ASAP-NJ. Free starter or Pro seat. Survey, construction, mapping, any NTRIP client. Setup steps included.">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0a0c10">
     <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/inter.woff2" crossorigin><link rel="canonical" href="https://asap-nj.com/rtk-setup.html">
@@ -111,7 +111,7 @@
         <div class="ok-box" style="margin-bottom:1.25rem">
             <strong style="color:var(--ok)">What ASAP NJ provides</strong>
             <ul style="margin:0.5rem 0 0 1.1rem;color:var(--muted)">
-                <li><strong style="color:var(--text)">Live NTRIP RTCM</strong> — host <span class="mono">rtk.asap-nj.com</span>, port <span class="mono">2101</span>, mount <span class="mono">ASAP-NJ</span></li>
+                <li><strong style="color:var(--text)">Live NTRIP RTCM</strong> — host <span class="mono">rtk.asap-nj.com</span>, port <span class="mono">80</span>, mount <span class="mono">ASAP-NJ</span></li>
                 <li><strong style="color:var(--text)">Free starter seat</strong> — unique login at signup, fair-use daily limits</li>
                 <li><strong style="color:var(--text)">Pro seat</strong> — same login, full workday allowance (monthly or week pass)</li>
                 <li><strong style="color:var(--text)">Base data / RINEX packs</strong> — quoted by day for office post-process (not on free seats)</li>
@@ -145,7 +145,7 @@
                     </td>
                 </tr>
                 <tr><th>Mount</th><td class="mono" id="v-mount">ASAP-NJ</td></tr>
-                <tr><th>Port</th><td class="mono" id="v-port">2101</td></tr>
+                <tr><th>Port</th><td><span class="mono" id="v-port">80</span><p style="color:var(--dim);font-size:0.82rem;margin-top:0.4rem">Alternate: <span class="mono">8080</span>. NTRIP v2 clients that support TLS can use <span class="mono">443</span>. The old port 2101 is retired.</p></td></tr>
                 <tr>
                     <th>Username</th>
                     <td><span class="mono" id="v-user">— from signup (unique) —</span></td>
@@ -189,10 +189,10 @@
                 <ol>
                     <li>Add a new <strong style="color:var(--text)">NTRIP caster / network profile</strong> (wording varies by brand).</li>
                     <li>Address / host: <span class="mono">rtk.asap-nj.com</span>.</li>
-                    <li>Port: <span class="mono">2101</span></li>
+                    <li>Port: <span class="mono">80</span> (alternate <span class="mono">8080</span>; NTRIP v2 + TLS clients may use <span class="mono">443</span>)</li>
                     <li>Mount point / mount: <span class="mono">ASAP-NJ</span></li>
                     <li>Username &amp; password: <strong style="color:var(--text)">from your ASAP NJ signup</strong></li>
-                    <li>Protocol: NTRIP (v1 is fine). Corrections: RTCM 3.x from our fixed base.</li>
+                    <li>Protocol: NTRIP v1 or v2, plain (no TLS/SSL) on port 80 or 8080. Corrections: RTCM 3.x from our fixed base.</li>
                     <li>Connect and confirm stream age / status is live before you survey or stake.</li>
                     <li>Need internet on the rover or controller (cellular, hotspot, or field modem)—same as any cloud caster.</li>
                 </ol>
@@ -215,7 +215,7 @@
                     <li>Enter:
                         <table style="margin-top:0.5rem">
                             <tr><th>Host</th><td class="mono">rtk.asap-nj.com</td></tr>
-                            <tr><th>Port</th><td class="mono">2101</td></tr>
+                            <tr><th>Port</th><td class="mono">80</td></tr>
                             <tr><th>User / password</th><td class="mono">from your ASAP NJ signup</td></tr>
                             <tr><th>Mount point</th><td class="mono">ASAP-NJ</td></tr>
                         </table>
@@ -232,7 +232,7 @@
                 <ol>
                     <li>Open your flight app’s RTK / NTRIP / CORS settings (labels vary by brand).</li>
                     <li>Choose custom / network / NTRIP caster—not a closed manufacturer-only network if you want ASAP-NJ.</li>
-                    <li>Same fields: host <span class="mono">rtk.asap-nj.com</span>, port <span class="mono">2101</span>, mount <span class="mono">ASAP-NJ</span>, your unique user/pass.</li>
+                    <li>Same fields: host <span class="mono">rtk.asap-nj.com</span>, port <span class="mono">80</span>, mount <span class="mono">ASAP-NJ</span>, your unique user/pass.</li>
                     <li>If the app says “Server” instead of “Host,” use the same value.</li>
                     <li>Confirm the aircraft or controller has a working internet path before expecting FIX.</li>
                 </ol>
@@ -243,7 +243,7 @@
             <h2>Still stuck?</h2>
             <ul>
                 <li><strong style="color:var(--text)">401 / unauthorized:</strong> wrong unique login, or seat still activating (wait ~1 min after signup) — re-check username/password or contact us.</li>
-                <li><strong style="color:var(--text)">Timeout / can’t connect:</strong> confirm the rover/controller has working internet and the host is exactly <span class="mono">rtk.asap-nj.com</span>, then contact us if it still fails.</li>
+                <li><strong style="color:var(--text)">Timeout / can’t connect:</strong> confirm the rover/controller has working internet and the host is exactly <span class="mono">rtk.asap-nj.com</span> and the port is <span class="mono">80</span> (or <span class="mono">8080</span>; old profiles set to 2101 must be changed), then contact us if it still fails.</li>
                 <li><strong style="color:var(--text)">Connects, no FIX:</strong> sky view, distance from base, or base momentarily offline — wait / recheck with us.</li>
                 <li><strong style="color:var(--text)">Email us:</strong> reply to your registration confirmation or use the site contact form and mention RTK.</li>
             </ul>

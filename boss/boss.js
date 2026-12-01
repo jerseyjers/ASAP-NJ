@@ -587,7 +587,7 @@
     $('overview-alerts').innerHTML = alerts.map(n => notifHtml(n)).join('');
 
     $('rtk-stats').innerHTML = [
-      card('Public host', CFG.rtkPublicHost || 'rtk.asap-nj.com', '', 'port ' + (CFG.rtkPort || 2101)),
+      card('Public host', CFG.rtkPublicHost || 'rtk.asap-nj.com', '', 'port ' + (CFG.rtkPort || 80)),
       card('Mount', CFG.rtkMount || 'ASAP-NJ', '', CFG.rtkPublicIp || ''),
       card('Top user', (rtk.top_users && rtk.top_users[0] && rtk.top_users[0].user) || '—', '',
         rtk.top_users && rtk.top_users[0] ? fmtMin(rtk.top_users[0].minutes) : ''),
@@ -833,7 +833,7 @@
       { title: 'Form follow-up SLA', body: 'Answer Formsubmit leads within 4 business hours.', tag: 'weekly' },
       { title: 'Airspace tool CTA', body: 'Story swipe-up to /airspace demo.', tag: 'weekly' },
       { title: 'Referral ask', body: 'After every happy flight, ask for one GC/surveyor intro.', tag: 'weekly' },
-      { title: 'Public RTK path', body: 'Confirm rtk.asap-nj.com + port 2101 still reachable from the field.', tag: 'ops', priority: 'high' },
+      { title: 'Public RTK path', body: 'Confirm rtk.asap-nj.com + port 80 still reachable from the field.', tag: 'ops', priority: 'high' },
       { title: 'Site CTA check', body: 'Strongest offer (free RTK or inspection) above the fold.', tag: 'web' },
     ];
     const now = new Date();

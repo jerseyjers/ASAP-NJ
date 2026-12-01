@@ -217,7 +217,7 @@
       '<p style="margin:0 0 .65rem;font-weight:700;color:#4ade80">Your login is ready — save it now</p>' +
       '<p style="margin:0 0 .75rem;font-size:.88rem;color:var(--text-muted,#a8b3c4);line-height:1.45">' +
       'Seat activates automatically (usually under 1 minute). Use these on your controller with host ' +
-      '<strong style="color:inherit">rtk.asap-nj.com</strong>, port <strong style="color:inherit">2101</strong>, mount <strong style="color:inherit">ASAP-NJ</strong>.' +
+      '<strong style="color:inherit">rtk.asap-nj.com</strong>, port <strong style="color:inherit">80</strong>, mount <strong style="color:inherit">ASAP-NJ</strong>.' +
       '</p>' +
       '<div style="display:grid;gap:.45rem;font-family:ui-monospace,Consolas,monospace;font-size:.92rem">' +
       '<div><span style="opacity:.7">Username</span><br><strong id="rtk-cred-user" style="user-select:all">' +
@@ -272,7 +272,7 @@
           password: creds.password,
           email: email || '',
           host: 'rtk.asap-nj.com',
-          port: 2101,
+          port: 80,
           mount: 'ASAP-NJ',
           at: Date.now(),
         })
