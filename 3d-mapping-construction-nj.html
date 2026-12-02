@@ -157,6 +157,41 @@
         </article>
       </div>
 
+
+      <section class="m3d" id="summer-3d-map" aria-labelledby="m3d-h">
+        <h2 id="m3d-h">Interactive 3D map</h2>
+        <p class="prose">A real model from one of our own high-accuracy RTK mapping flights. Drag to orbit, scroll or pinch to zoom.</p>
+        <figure class="m3d-fig">
+          <div class="m3d-stage" id="m3d-stage">
+            <img class="m3d-poster" src="/graphics/3d/summer-3d-map-poster-1600.webp" srcset="/graphics/3d/summer-3d-map-poster-800.webp 800w, /graphics/3d/summer-3d-map-poster-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 1100px" alt="3D map of a waterfront with boat docks and a sandy beach, seen from above" width="1600" height="900" loading="lazy" decoding="async">
+            <button type="button" class="btn btn-primary m3d-load" id="m3d-load">Load 3D model (14 MB)</button>
+          </div>
+          <figcaption>3D map built from a high-accuracy RTK drone mapping flight by ASAP New Jersey Web and Drone Services.</figcaption>
+        </figure>
+      </section>
+      <style>.m3d{margin:56px 0}.m3d-fig{margin:18px 0 0}.m3d-stage{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--navy2);border:1px solid var(--border)}.m3d-stage img,.m3d-stage model-viewer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.m3d-stage model-viewer{--poster-color:transparent;background:var(--navy2)}.m3d-load{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2}.m3d-fig figcaption{color:var(--dim);font-size:.92rem;margin-top:10px}@media (max-width:640px){.m3d-stage{aspect-ratio:4/3}}</style>
+      <script>
+      (function(){
+        var st=document.getElementById('m3d-stage'),btn=document.getElementById('m3d-load'),done=false;
+        function load(){
+          if(done)return;done=true;
+          window.ModelViewerElement=window.ModelViewerElement||{};window.ModelViewerElement.meshoptDecoderLocation='/js/vendor/meshopt_decoder.js';
+          var s=document.createElement('script');s.type='module';s.src='/js/vendor/model-viewer-4.4.0.min.js';document.head.appendChild(s);
+          var mv=document.createElement('model-viewer');
+          mv.setAttribute('src','/graphics/3d/summer-3d-map.glb');mv.setAttribute('poster','/graphics/3d/summer-3d-map-poster-1600.webp');
+          mv.setAttribute('alt','Interactive 3D map of a waterfront with boat docks and a beach from an RTK drone mapping flight');
+          mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');mv.setAttribute('auto-rotate-delay','0');mv.setAttribute('rotation-per-second','12deg');
+          mv.setAttribute('camera-orbit','200deg 55deg 72%');mv.setAttribute('min-camera-orbit','auto 0deg 30%');mv.setAttribute('max-camera-orbit','auto 80deg 140%');
+          mv.setAttribute('loading','lazy');mv.setAttribute('reveal','auto');mv.setAttribute('interaction-prompt','none');mv.setAttribute('shadow-intensity','0');
+          btn.remove();st.appendChild(mv);
+        }
+        btn.addEventListener('click',load);
+        if('IntersectionObserver' in window && !(navigator.connection&&navigator.connection.saveData)){
+          var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load();}},{rootMargin:'200px'});io.observe(st);
+        }
+      })();
+      </script>
+
       <h2>How a typical job runs</h2>
       <div class="steps">
         <div class="step"><strong>1 · Scope</strong><p>Site, goals, deliverable types, accuracy needs, schedule.</p></div>
