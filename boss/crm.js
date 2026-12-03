@@ -102,7 +102,7 @@
 
   /**
    * Pull unclaimed website form leads into local CRM.
-   * Solo mode: anon key (no password). opts.quiet = auto-poll (no empty toasts / no login prompts).
+   * Staff login required (RLS). opts.quiet = auto-poll (uses existing staff session only; no toasts / no prompts).
    */
   async function pullWebLeads(opts) {
     opts = opts || {};
@@ -112,16 +112,18 @@
       return { imported: 0 };
     }
     restoreSbSession();
+    // Inbox is staff-only (RLS). Background polling needs an existing staff session; it never prompts.
+    if (quiet && !window._asapCrmAccessToken) return { imported: 0 };
     const base = CFG.supabaseUrl.replace(/\/$/, '');
     const q = base + '/rest/v1/web_leads_inbox?claimed=eq.false&order=created_at.asc&select=*';
     let res = await fetch(q, { headers: sbHeaders({ Accept: 'application/json' }) });
-    // Manual pull only: offer staff login if anon blocked
-    if ((res.status === 401 || res.status === 403) && !window._asapCrmAccessToken && !quiet) {
+    // Not signed in (401/403) or staff token expired: clear it, and for a manual pull ask for the staff login
+    if (res.status === 401 || res.status === 403) {
+      window._asapCrmAccessToken = null;
+      try { sessionStorage.removeItem('asap_crm_sb_token'); } catch (_) {}
+      if (quiet) return { imported: 0 };
       const email = CFG.crmOwnerEmail || 'gary.colyer@asap-nj.com';
-      const password = prompt(
-        'Inbox is locked to staff login.\nSupabase password for ' + email +
-        ' (or re-run docs/crm/RUN-THIS-IN-SUPABASE.sql for auto import).'
-      );
+      const password = prompt('Lead inbox is staff-only.\nSupabase password for ' + email + ':');
       if (!password) return { imported: 0 };
       try {
         await sbSignIn(email, password);
@@ -132,11 +134,11 @@
       }
     }
     if (res.status === 401 || res.status === 403) {
-      if (!quiet) toast('Cannot read web inbox (auth). Check Supabase policies.');
+      if (!quiet) toast('Signed in, but this account is not a CRM staff user (crm_is_staff).');
       return { imported: 0 };
     }
     if (res.status === 404) {
-      if (!quiet) toast('web_leads_inbox missing — run RUN-THIS-IN-SUPABASE.sql once');
+      if (!quiet) toast('web_leads_inbox not found — check the Supabase project');
       return { imported: 0 };
     }
     if (!res.ok) {
