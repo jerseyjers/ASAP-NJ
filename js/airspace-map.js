@@ -62,13 +62,47 @@
     return null;
   }
 
+  // Leaflet is loaded lazily, the first time the map is needed
+  // (after sign-in unlocks the tool), not on every page view.
+  const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  const LEAFLET_JS_SRI = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+  const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+  const LEAFLET_CSS_SRI = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+  let leafletPromise = null;
+  function loadLeaflet() {
+    if (typeof L !== "undefined") return Promise.resolve(true);
+    if (leafletPromise) return leafletPromise;
+    leafletPromise = new Promise(function (resolve) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = LEAFLET_CSS;
+      css.integrity = LEAFLET_CSS_SRI;
+      css.crossOrigin = "";
+      document.head.appendChild(css);
+      const s = document.createElement("script");
+      s.src = LEAFLET_JS;
+      s.integrity = LEAFLET_JS_SRI;
+      s.crossOrigin = "";
+      s.async = true;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () {
+        leafletPromise = null;
+        const hint = $("as-map-hint");
+        if (hint) hint.textContent = "Map failed to load — refresh to try again. Text results still work.";
+        resolve(false);
+      };
+      document.head.appendChild(s);
+    });
+    return leafletPromise;
+  }
+
   function ensureMap() {
     if (map) {
       setTimeout(() => map.invalidateSize(), 80);
       return map;
     }
     if (typeof L === "undefined") {
-      console.warn("Leaflet not loaded");
+      loadLeaflet().then(function (ok) { if (ok) ensureMap(); });
       return null;
     }
     const el = $("as-map");
@@ -408,6 +442,10 @@
    * @param {number} radiusM
    */
   function showResult(place, geo, radiusM) {
+    if (typeof L === "undefined") {
+      loadLeaflet().then(function (ok) { if (ok) showResult(place, geo, radiusM); });
+      return;
+    }
     ensureMap();
     clearOverlays();
     setSite(place, radiusM);
@@ -452,6 +490,10 @@
   }
 
   function showIdle() {
+    if (typeof L === "undefined") {
+      loadLeaflet().then(function (ok) { if (ok) showIdle(); });
+      return;
+    }
     ensureMap();
     const card = $("as-map-card");
     if (card) card.hidden = false;
@@ -472,6 +514,7 @@
 
   window.AsapAirspaceMap = {
     ensure: ensureMap,
+    load: loadLeaflet,
     showResult,
     showIdle,
     setClickHandler,

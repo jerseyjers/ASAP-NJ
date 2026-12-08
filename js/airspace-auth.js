@@ -92,6 +92,43 @@
     return liveProviders;
   }
 
+  // supabase-js is loaded lazily: only for an OAuth return, an existing
+  // Supabase session, or when the visitor clicks "Sign in with Google".
+  const SUPABASE_SRC = CFG.supabaseSrc || "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  let supaLibPromise = null;
+  function loadSupabaseLib() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve(true);
+    if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return Promise.resolve(false);
+    if (supaLibPromise) return supaLibPromise;
+    supaLibPromise = new Promise(function (resolve) {
+      const s = document.createElement("script");
+      s.src = SUPABASE_SRC;
+      s.async = true;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { supaLibPromise = null; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return supaLibPromise;
+  }
+
+  function needsSupabaseAtBoot() {
+    const q = (location.search || "") + (location.hash || "");
+    if (/[?&#](code|access_token|refresh_token|error|error_description)=/.test(q)) return true;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf("sb-") === 0 && k.indexOf("auth-token") > 0) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function ensureSupabase() {
+    if (supabase) return supabase;
+    await loadSupabaseLib();
+    return initSupabase();
+  }
+
   function hasSupabaseClient() {
     return !!(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase && window.supabase.createClient);
   }
@@ -372,7 +409,7 @@
       return;
     }
     if (!supabase) {
-      await initSupabase();
+      await ensureSupabase();
     }
     if (!supabase) {
       setGateMsg("Sign-in service unavailable. Use email below.", "err");
@@ -519,6 +556,7 @@
 
   async function signOut() {
     try {
+      if (!supabase && needsSupabaseAtBoot()) await ensureSupabase();
       if (supabase) await supabase.auth.signOut();
     } catch (_) {}
     setSession(null);
@@ -568,7 +606,7 @@
     // Handle return from Google OAuth (?code= in URL handled by supabase getSession)
     try {
       await Promise.race([
-        initSupabase(),
+        needsSupabaseAtBoot() ? ensureSupabase() : Promise.resolve(null),
         new Promise(function (r) { setTimeout(r, 3000); }),
       ]);
     } catch (e) {

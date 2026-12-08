@@ -702,14 +702,20 @@
 
     // Interactive map (Leaflet) — idle view + click-to-check
     if (window.AsapAirspaceMap) {
-      window.AsapAirspaceMap.ensure();
-      window.AsapAirspaceMap.showIdle();
       window.AsapAirspaceMap.setClickHandler(runFromMapClick);
-      // When auth gate unlocks, map container becomes visible — fix size
+      // Leaflet loads lazily: only build the map once the tool is unlocked
       const app = $("as-app");
+      if (!app || !app.hidden) {
+        window.AsapAirspaceMap.ensure();
+        window.AsapAirspaceMap.showIdle();
+      }
+      // When auth gate unlocks, map container becomes visible — build / fix size
       if (app && typeof MutationObserver !== "undefined") {
         const mo = new MutationObserver(() => {
-          if (!app.hidden) window.AsapAirspaceMap.invalidate();
+          if (!app.hidden) {
+            window.AsapAirspaceMap.showIdle();
+            window.AsapAirspaceMap.invalidate();
+          }
         });
         mo.observe(app, { attributes: true, attributeFilter: ["hidden"] });
       }
