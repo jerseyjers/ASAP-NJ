@@ -156,23 +156,17 @@
       _replyto: payload.email || undefined,
       _honey: '',
     });
-    // Don't let a slow email relay leave the visitor on "Sending..." forever.
-    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
-    let res;
-    try {
-      res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(body),
-        signal: ctl ? ctl.signal : undefined,
-      });
-    } finally {
-      if (timer) clearTimeout(timer);
-    }
+    // FormSubmit can take about a minute to answer. Never abort this request: an aborted request
+    // arrives as an EMPTY email. keepalive lets it finish even if the visitor leaves the page.
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(body),
+      keepalive: true,
+    });
     let data = null;
     try {
       data = await res.json();
@@ -357,12 +351,21 @@
 
       // 2) Company email via FormSubmit (notify Gary; RTK includes preferred user/pass)
       setMsg(form, payload.source === 'rtk_register' ? 'Activating your seat…' : 'Sending to ASAP NJ…', 'ok');
-      let mail;
-      try {
-        mail = await sendFormsubmit(payload);
-      } catch (err) {
+      const mailPromise = sendFormsubmit(payload).catch(function (err) {
         console.warn(err);
-        mail = { ok: false, text: String(err && err.message ? err.message : err) };
+        return { ok: false, text: String(err && err.message ? err.message : err) };
+      });
+      let mail;
+      if (cloud && cloud.ok) {
+        // Lead is already saved in the CRM inbox. Wait a few seconds for the email relay, then confirm
+        // anyway and let the email request finish in the background (it can take about a minute).
+        mail = await Promise.race([
+          mailPromise,
+          new Promise(function (resolve) { setTimeout(function () { resolve({ pending: true }); }, 6000); }),
+        ]);
+      } else {
+        setMsg(form, 'Sending to ASAP NJ… this can take up to a minute, please keep this page open.', 'ok');
+        mail = await mailPromise;
       }
 
       // For RTK: if cloud succeeded but FormSubmit failed, still give them credentials
@@ -375,6 +378,13 @@
             : 'Seat request saved (email notify delayed). Copy your login below — it activates within about a minute.',
           'ok'
         );
+        if (btn) btn.disabled = false;
+        return;
+      }
+
+      if (mail.pending) {
+        setMsg(form, 'Sent. Thank you! We received your request and will reply fast by email.', 'ok');
+        form.reset();
         if (btn) btn.disabled = false;
         return;
       }
