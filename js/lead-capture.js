@@ -156,14 +156,23 @@
       _replyto: payload.email || undefined,
       _honey: '',
     });
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(body),
-    });
+    // Don't let a slow email relay leave the visitor on "Sending..." forever.
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+    let res;
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(body),
+        signal: ctl ? ctl.signal : undefined,
+      });
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     let data = null;
     try {
       data = await res.json();
@@ -376,6 +385,15 @@
           'Almost there — the company inbox still needs one-time FormSubmit activation. Check gary.colyer@asap-nj.com (and spam) for “Activate FormSubmit” and click the link, then try again.',
           'bad'
         );
+        if (btn) btn.disabled = false;
+        return;
+      }
+
+      // The request is already saved in the CRM inbox: confirm to the visitor even if the email relay is slow or down.
+      if (!mail.ok && cloud && cloud.ok) {
+        console.warn('FormSubmit email not confirmed; lead saved in CRM inbox.', mail && mail.text);
+        setMsg(form, 'Sent. Thank you! We received your request and will reply fast by email.', 'ok');
+        form.reset();
         if (btn) btn.disabled = false;
         return;
       }
