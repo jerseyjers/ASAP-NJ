@@ -59,7 +59,7 @@
         amount_due: 0,
         amount_paid: 0,
         payment_link: '',
-        summary: 'Aerial stills + roof condition notes for the claim file. Live mode: balance due only after a quoted invoice is attached.',
+        summary: 'Aerial stills for the claim file. Live mode: balance due only after a quoted invoice is attached.',
         file_url: '#',
         file_label: 'Photo package (demo)'
       },

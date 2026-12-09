@@ -823,7 +823,7 @@
   function weeklyFallbackIdeas() {
     // Used only if stats.json has no ideas yet — still rotates by week
     const pool = [
-      { title: 'Insurance vertical', body: 'Push roof / storm inspection content to insurance adjusters.', tag: 'weekly' },
+      { title: 'Insurance vertical', body: 'Push roof imaging / storm documentation content to insurance adjusters.', tag: 'weekly' },
       { title: 'Solar + thermal package', body: 'Bundle solar farm + thermal as one higher-ticket quote.', tag: 'weekly' },
       { title: 'Google Business posts', body: 'One Google Business jobsite photo this week.', tag: 'weekly' },
       { title: 'Partner one-pager', body: 'One-page RTK PDF with every approval email.', tag: 'weekly' },

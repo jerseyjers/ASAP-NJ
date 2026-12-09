@@ -20,7 +20,7 @@ window.ASAP_RTK_BILLING = {
     priceLabel: '$49 / month',
     blurb: 'Workday use for survey, layout, and RTK aircraft. Same login, higher limits.',
     stripeUrl: 'https://buy.stripe.com/bJe00k8xUdX9cIu1ZV1Nu01',
-    successNote: 'After pay, we flip your seat to Pro (usually same day). Keep your existing username/password.',
+    successNote: 'After pay, we flip your seat to Pro (usually fast). Keep your existing username/password.',
   },
 
   // Optional project week
