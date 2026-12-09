@@ -139,7 +139,10 @@
     const endpoint =
       c.formsubmitAjax ||
       ('https://formsubmit.co/ajax/' + (c.notifyEmail || 'gary.colyer@asap-nj.com'));
-    const body = Object.assign({}, payload.payload || {}, {
+    const safePayload = Object.assign({}, payload.payload || {});
+    if ('preferred_password' in safePayload) safePayload.preferred_password = '(generated for the customer, not emailed)';
+    if ('password' in safePayload) safePayload.password = '(not emailed)';
+    const body = Object.assign({}, safePayload, {
       name: payload.name,
       email: payload.email,
       phone: payload.phone || '',
@@ -285,9 +288,16 @@
     form.dataset.leadBound = '1';
     const source = form.getAttribute('data-lead-form') || 'web_contact';
 
+    const boundAt = Date.now();
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('[type="submit"]');
+      // Spam protection: hidden honeypot field (_honey) or a form sent faster than a person can type.
+      const hp = form.querySelector('input[name="_honey"]');
+      if ((hp && hp.value) || Date.now() - boundAt < 1500) {
+        setMsg(form, 'Thanks! We received your request and will reply fast by email.', 'ok');
+        return;
+      }
       if (btn) btn.disabled = true;
       setMsg(form, 'Sending…', 'ok');
 
@@ -382,19 +392,23 @@
         return;
       }
 
-      const cloudNote =
-        cloud && cloud.ok
-          ? ' Also saved to CRM cloud inbox.'
-          : cloud && cloud.skipped
-            ? ''
-            : ' (CRM cloud inbox not ready yet — email still sent.)';
-
-      setMsg(form, 'Got it — thanks! We emailed ASAP NJ and will follow up.' + cloudNote, 'ok');
+      setMsg(form, 'Sent. Thank you! We received your request and will reply fast by email.', 'ok');
       form.reset();
       if (btn) btn.disabled = false;
+      try {
+        const box = form.querySelector('.lead-capture-msg');
+        if (box && box.scrollIntoView) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } catch (_) {}
 
+      // Only leave the page if _next points somewhere else; a same-page redirect would
+      // reload the page, hide the confirmation and count a second page view.
       const go = nextUrl(form);
-      if (go) {
+      let samePage = false;
+      try {
+        const u = new URL(go, window.location.href);
+        samePage = u.origin === window.location.origin && u.pathname === window.location.pathname;
+      } catch (_) {}
+      if (go && !samePage) {
         setTimeout(function () {
           window.location.href = go;
         }, 900);
