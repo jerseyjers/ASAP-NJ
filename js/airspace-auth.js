@@ -12,7 +12,7 @@
   let supabase = null;
   let ready = false;
   /** Live flags from Supabase /auth/v1/settings */
-  let liveProviders = { google: false, apple: false, azure: false, email: true };
+  let liveProviders = { google: true, apple: false, azure: false, email: true }; // matches Supabase /auth/v1/settings (Dec 12, 2026); re-checked when Google is clicked
 
   function $(id) {
     return document.getElementById(id);
@@ -389,7 +389,7 @@
       note.hidden = false;
       note.removeAttribute("hidden");
       note.textContent = liveProviders.google
-        ? "Google one-click or email — both open the map."
+        ? "Google or email — both open the map."
         : "Use Google or create a free email account below.";
     }
   }
@@ -447,7 +447,7 @@
       return;
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setGateMsg("Type a real email like you@gmail.com (not the placeholder).", "err");
+      setGateMsg("Type a real email address (not the placeholder).", "err");
       const el = $("as-auth-email");
       if (el) el.focus();
       return;
@@ -613,12 +613,8 @@
       console.warn("supabase boot", e);
     }
 
-    try {
-      await Promise.race([
-        fetchProviderFlags(),
-        new Promise(function (r) { setTimeout(r, 2000); }),
-      ]);
-    } catch (_) {}
+    // Provider flags are not fetched on page load (no third-party auth call until
+    // the visitor acts); startGoogle() re-checks them on click.
 
     updateSocialButtons();
 

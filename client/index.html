@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Client login · ASAP NJ Drone Services</title>
-  <meta name="description" content="Client portal for ASAP NJ Drone Services — view inspection reports and pay invoices.">
+  <title>Client reports · ASAP NJ Drone Services</title>
+  <meta name="description" content="Client reports for ASAP NJ Drone Services are delivered by secure link. Online client accounts are coming soon, by invite.">
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/png" sizes="32x32" href="../graphics/icons/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
     <div class="top-inner">
       <a class="brand" href="../index.html">
         <strong>ASAP NJ</strong>
-        <span>Client portal</span>
+        <span>Client reports</span>
       </a>
       <div class="top-actions">
         <a class="btn btn-ghost btn-sm" href="../index.html">← Main site</a>
@@ -27,54 +27,12 @@
 
   <main class="auth-page">
     <div class="auth-card">
-      <div id="demo-banner" class="demo-banner hidden">
-        <strong>Demo mode on.</strong> Sign in with any email and password <code>demo</code> to preview reports &amp; pay UI.
-        Flip to live auth in <code>config.js</code> when ready.
-      </div>
-      <h1>Client login</h1>
-      <p class="fine" style="margin-top:-0.5rem;margin-bottom:1rem">
-        For booked inspection clients: reports and balances.
-        Airspace tool and Boss desk use separate sign-ins.
-      </p>
-      <p class="lead">View your job reports. Pay only the amount we quoted for your job (Stripe invoice or pay link we send you).</p>
-
-      <form id="login-form">
-        <label for="email">Email
-          <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@company.com">
-        </label>
-        <label for="password">Password
-          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
-        </label>
-        <button class="btn btn-primary" type="submit">Sign in</button>
-        <p id="auth-msg" class="auth-msg" role="status"></p>
-      </form>
-
-      <div class="auth-foot">
-        Need access? Request a login below — we’ll set you up after the job is booked.
-      </div>
-
-      <form id="access-form" style="margin-top:1rem">
-        <label for="access-email">Work email
-          <input id="access-email" type="email" required placeholder="you@company.com">
-        </label>
-        <label for="access-note">Job / claim notes (optional)
-          <textarea id="access-note" rows="2" placeholder="Site address, claim #, company name…"></textarea>
-        </label>
-        <button class="btn btn-ghost" type="submit" style="width:100%">Request portal access</button>
-        <p id="access-msg" class="auth-msg" role="status"></p>
-      </form>
-      <p class="fine">
-        Flight jobs are always quoted — no blind “standard day” charge.
-        Fixed online prices are only for <a href="../index.html#rtk-plans">RTK Pro seats</a>.
-        Reports are private to your login.
-      </p>
+      <h1>Client reports</h1>
+      <p class="lead">Online client accounts are coming soon and will be set up by invite. For now, every finished job is delivered by a secure download link sent to your email.</p>
+      <p class="fine">Questions about a job or a report? Email <!--email_off--><a href="mailto:gary.colyer@asap-nj.com">gary.colyer@asap-nj.com</a><!--/email_off--> or call <a href="tel:+17325888943">(732) 588-8943</a>.</p>
+      <p class="fine">Paying an invoice? Use the payment link on your invoice, or the <a href="/pay.html">Pay your invoice</a> page (PayPal or any major card). Flight jobs are always quoted first.</p>
+      <p style="margin-top:1.2rem"><a class="btn btn-primary" href="/">Back to the main site</a></p>
     </div>
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/lead-config.js?v=1"></script>
-  <script src="config.js"></script>
-  <script src="portal.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"b7166614da55444ba8a081362dbd66d4","r":1}' crossorigin="anonymous"></script>
 </body>
 </html>
