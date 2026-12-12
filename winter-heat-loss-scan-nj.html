@@ -64,8 +64,8 @@
         {"@type": "Question", "name": "What exactly is a heat-loss scan, and what is it not?", "acceptedAnswer": {"@type": "Answer", "text": "It is a thermal and regular photo report of the outside of your building. It is not a home inspection, energy audit, or certification, and it should not be used in a home sale. It shows places on the outside that look warmer than their surroundings."}},
         {"@type": "Question", "name": "When is the best time for a heat-loss scan?", "acceptedAnswer": {"@type": "Answer", "text": "On cold, dry, calm nights or early mornings, when it is much colder outside than inside. Industry guidance calls for at least an 18 degree Fahrenheit difference, wind under 15 mph, dry surfaces, and no direct sun on the building for about three hours beforehand. Mild nights give weak pictures, so we wait for a cold snap."}},
         {"@type": "Question", "name": "Can you see inside my walls?", "acceptedAnswer": {"@type": "Answer", "text": "No. A thermal camera reads surface temperature from the outside. It cannot see through roofs, walls, or glass. Warm spots are places worth checking, not confirmed problems."}},
-        {"@type": "Question", "name": "How long until I get my report?", "acceptedAnswer": {"@type": "Answer", "text": "Within three business days after the flight. Weather can move the flight date, and we only fly when conditions will give you useful pictures."}},
-        {"@type": "Question", "name": "Do you fly at night, and is it safe and legal?", "acceptedAnswer": {"@type": "Answer", "text": "Night flights are done by an FAA Part 107 remote pilot with the required night training and aircraft lighting, after checking airspace for your address. Parts of Ocean County sit in controlled airspace near Joint Base McGuire-Dix-Lakehurst, so some addresses need FAA authorization first."}},
+        {"@type": "Question", "name": "How long until I get my report?", "acceptedAnswer": {"@type": "Answer", "text": "We give you the expected delivery date when we book, and the report is emailed after the flight. Weather can move the flight date, and we only fly when conditions will give you useful pictures."}},
+        {"@type": "Question", "name": "Do you fly at night, and is it safe and legal?", "acceptedAnswer": {"@type": "Answer", "text": "We fly at night only when the FAA Part 107 night rules are met (night training and anti-collision lighting), and only after checking airspace for your address. Parts of Ocean County sit in controlled airspace near Joint Base McGuire-Dix-Lakehurst, so some addresses need FAA authorization first."}},
         {"@type": "Question", "name": "What about privacy?", "acceptedAnswer": {"@type": "Answer", "text": "We need the owner's permission before flying. We photograph only your roof and walls, do not aim at windows or neighbors, and share your report with no one but you."}}
       ]
     }
@@ -73,6 +73,7 @@
 }
 </script>
 <link rel="stylesheet" href="/css/call.css?v=1">
+<style>.card select{max-width:100%;text-overflow:ellipsis}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -103,9 +104,9 @@
         <div class="chips">
           <span>FAA Part 107</span>
           <span>Thermal + regular photos</span>
-          <span>PDF report in 3 business days</span>
+          <span>PDF report by email</span>
           <span>Ocean County NJ</span>
-          <span>Cold season: Dec to Mar</span>
+          <span>Best on cold nights</span>
         </div>
       </div>
     </section>
@@ -156,14 +157,13 @@
       </div>
 
       <h2 id="packages">Packages</h2>
-      <!-- PRICES ARE UNVERIFIED DRAFT NUMBERS. Gary decides. To hide prices, replace each .price div with "Request a quote". -->
       <div class="tiers">
         <article class="card tier">
           <h3>Roofline Scan</h3>
           <div class="price">$199 <small>typical home</small></div>
           <ul>
             <li>Roof and roofline, thermal and regular photos</li>
-            <li>About 10 to 15 marked photo pairs</li>
+            <li>Marked thermal and regular photo pairs of the spots we find</li>
             <li>Short PDF summary</li>
             <li>Single-family home up to about 2,500 sq ft</li>
           </ul>
@@ -175,7 +175,7 @@
           <div class="price">$299 <small>typical home</small></div>
           <ul>
             <li>Roof plus all four sides: walls, windows, doors, garage, additions</li>
-            <li>About 20 to 30 marked photo pairs</li>
+            <li>Marked photo pairs from the roof and every side</li>
             <li>One-page summary of where heat shows up</li>
             <li>Small businesses: quote from $299 by building size</li>
           </ul>
@@ -207,14 +207,14 @@
           <tr><td>Line of sight</td><td>Trees, snow cover, and parked vehicles can block parts of the view.</td></tr>
         </tbody>
       </table>
-      <p class="fineprint">Conditions follow industry guidance for exterior thermal surveys (ASTM C1060 appendix X2).</p>
+      <p class="fineprint">Conditions are based on common industry guidance for exterior thermal surveys, such as ASTM C1060. This is a guide, not a certification.</p>
 
       <h2>How it works</h2>
       <div class="steps">
         <div class="step"><strong>1 · Request</strong><p>Send your address and building type with the form below.</p></div>
         <div class="step"><strong>2 · Confirm</strong><p>We reply by email with the package, price, and what we need from you, including permission to fly.</p></div>
-        <div class="step"><strong>3 · Fly</strong><p>We watch the forecast and pick the right cold night. The flight takes about 30 to 60 minutes.</p></div>
-        <div class="step"><strong>4 · Report</strong><p>Your PDF arrives within 3 business days after the flight.</p></div>
+        <div class="step"><strong>3 · Fly</strong><p>We watch the forecast and pick the right cold night. We confirm the night and a time window with you before we come.</p></div>
+        <div class="step"><strong>4 · Report</strong><p>Your PDF report is emailed to you after the flight. We tell you the expected delivery date when we book.</p></div>
       </div>
 
       <h2>Safe, legal, and private</h2>
@@ -222,9 +222,9 @@
         <article class="card">
           <h3>Flown by a Part 107 pilot</h3>
           <ul>
-            <li>FAA Part 107 remote pilot, drone liability insurance</li>
+            <li>FAA Part 107 remote pilot</li>
             <li>Airspace checked for your address before every flight. Parts of Ocean County sit near Joint Base McGuire-Dix-Lakehurst, and some addresses need FAA authorization first</li>
-            <li>Night flights only with the required training and lighting</li>
+            <li>We fly at night only when the FAA night rules are met (night training and anti-collision lighting)</li>
           </ul>
         </article>
         <article class="card">
@@ -252,8 +252,8 @@
         <details><summary>What exactly is a heat-loss scan, and what is it not?</summary><p>It is a thermal and regular photo report of the outside of your building. It is not a home inspection, energy audit, or certification, and it should not be used in a home sale. It shows places that look warmer than their surroundings so you know where to look first.</p></details>
         <details><summary>When is the best time for a heat-loss scan?</summary><p>On cold, dry, calm nights or early mornings, when it is much colder outside than inside. Industry guidance calls for at least an 18°F difference, wind under 15 mph, dry surfaces, and no direct sun on the building for about three hours beforehand. Mild nights give weak pictures, so we wait for a cold snap.</p></details>
         <details><summary>Can you see inside my walls?</summary><p>No. A thermal camera reads surface temperature from the outside. It cannot see through roofs, walls, or glass. Warm spots are places worth checking, not confirmed problems.</p></details>
-        <details><summary>How long until I get my report?</summary><p>Within three business days after the flight. Weather can move the flight date, and we only fly when conditions will give you useful pictures.</p></details>
-        <details><summary>Do you fly at night, and is it safe and legal?</summary><p>Night flights are done by an FAA Part 107 remote pilot with the required night training and aircraft lighting, after checking airspace for your address. Parts of Ocean County sit in controlled airspace near Joint Base McGuire-Dix-Lakehurst, so some addresses need FAA authorization first.</p></details>
+        <details><summary>How long until I get my report?</summary><p>We give you the expected delivery date when we book, and the report is emailed after the flight. Weather can move the flight date, and we only fly when conditions will give you useful pictures.</p></details>
+        <details><summary>Do you fly at night, and is it safe and legal?</summary><p>We fly at night only when the FAA Part 107 night rules are met (night training and anti-collision lighting), and only after checking airspace for your address. Parts of Ocean County sit in controlled airspace near Joint Base McGuire-Dix-Lakehurst, so some addresses need FAA authorization first.</p></details>
         <details><summary>What about privacy?</summary><p>We need the owner's permission before flying. We photograph only your roof and walls, do not aim at windows or neighbors, and share your report with no one but you.</p></details>
         <details><summary>What should I do with the report?</summary><p>Share the report with a contractor of your choice, who can test and price any work. We don't give repair quotes, recommend contractors, or give opinions on the condition of your building. If you have work done, our Re-check package flies the same spots again for a before and after comparison.</p></details>
       </div>
@@ -296,6 +296,7 @@
           <label class="chk"><input type="checkbox" name="owner_permission" value="yes" required> <span>I own this property, or I am authorized by the owner to approve a drone flight and photos of the outside of the building.</span></label>
           <p class="fineprint">Heat-loss photo reports are for general information. They are not home inspections, energy audits or certifications, and are not for use in a home sale.</p>
           <button class="btn btn-primary" type="submit">Request my scan</button>
+          <p class="fineprint" style="margin-top:.8rem">Prefer to talk? Call or text <a href="tel:+17325888943">(732) 588-8943</a> or email <a href="mailto:gary.colyer@asap-nj.com?subject=Heat-loss%20scan%20request">gary.colyer@asap-nj.com</a>.</p>
         </form>
       </article>
     </div>
