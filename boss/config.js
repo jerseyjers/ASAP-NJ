@@ -25,8 +25,8 @@ window.ASAP_BOSS = {
   authUrl: 'data/auth.json',
 
   rtkPublicHost: 'rtk.asap-nj.com',
-  rtkPublicIp: 'Cloudflare tunnel (house-cams)',
-  rtkPort: 80,
+  rtkPublicIp: 'Oracle relay 129.158.207.174',
+  rtkPort: 2101,
   rtkMount: 'ASAP-NJ',
 
   // ASAP CRM (Week 1: leads + pipeline + contacts)
