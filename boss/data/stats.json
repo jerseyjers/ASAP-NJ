@@ -97,7 +97,7 @@
                 "users_enabled":  3,
                 "users_total":  5,
                 "public_host":  "rtk.asap-nj.com",
-                "public_ip":  "67.205.128.14",
+                "public_ip":  "129.158.207.174",
                 "port":  2101,
                 "mount":  "ASAP-NJ"
             },
@@ -114,7 +114,7 @@
                                      "label":  "Boss stats publisher"
                                  },
                                  {
-                                     "value":  "67.205.128.14:2101 (VPS tunnel)",
+                                     "value":  "129.158.207.174:2101 (Oracle relay tunnel)",
                                      "label":  "Public NTRIP host"
                                  },
                                  {
